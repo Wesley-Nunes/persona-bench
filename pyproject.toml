@@ -1,0 +1,26 @@
+[project]
+name = "persona-bench"
+version = "0.1.0"
+description = "Benchmark for personality adherence"
+authors = [
+    {name = "Wesley-Nunes",email = "wesnmonteiro@gmail.com"}
+]
+license = "MIT"
+readme = "README.md"
+requires-python = ">=3.15"
+dependencies = [
+    "pydantic (>=2.14.4,<3.0.0)"
+]
+
+[project.scripts]
+persona-bench = "persona_bench.main:main"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+
+[dependency-groups]
+test = [
+    "pytest (>=9.2.0,<10.0.0)"
+]
