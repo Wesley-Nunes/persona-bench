@@ -1,3 +1,5 @@
+from functools import cache
+
 import typer
 from rich import box
 from rich.console import Console
@@ -5,10 +7,15 @@ from rich.panel import Panel
 from rich.prompt import Prompt
 from rich.table import Table
 
-from persona_bench.api import query_models
+from persona_bench.api import query_models, setup
 
 app = typer.Typer(help="Persona Bench: Benchmark for personality adherence.")
 console = Console()
+
+@cache
+def _initialize() -> None:
+    print("Initializing...")
+    setup()
 
 @app.command("list")
 def show_model_list():
@@ -50,5 +57,7 @@ def menu():
 
 @app.callback(invoke_without_command=True)
 def main(ctx: typer.Context):
+    _initialize()
+
     if ctx.invoked_subcommand is None:
         menu()

@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS models (
+    id   TEXT NOT NULL PRIMARY KEY,
+    name TEXT NOT NULL,
+    size REAL NOT NULL CHECK (size > 0.0)
+) STRICT;

@@ -1,7 +1,14 @@
+from functools import cache
+
 from IPython.display import Markdown, display
 
-from persona_bench.api import query_models
+from persona_bench.api import query_models, setup
 
+
+@cache
+def _initialize() -> None:
+    print("Initializing...")
+    setup()
 
 def is_notebook() -> bool:
     try:
@@ -34,3 +41,6 @@ def show_model_list() -> None:
     require_notebook()
 
     display(Markdown(stringify_model_list()))
+
+_initialize()
+

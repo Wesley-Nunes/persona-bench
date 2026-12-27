@@ -48,10 +48,22 @@ flowchart TD
     api["api.py"]
 
     subgraph engine
+        db["db.py"]
+        seed["seed.py"]
+        repository["repository.py"]
         models["models.py"]
+        schema[("schema.sql")]
     end
 
-    cli -->|query_models| api
-    notebook -->|query_models| api
-    api -->|ModelCard, get_model_list| models
+    cli -->|query_models, setup| api
+    notebook -->|query_models, setup| api
+
+    api -->|database, init_db| db
+    api -->|db_seed| seed
+    api -->|get_model_list| repository
+    api -->|ModelCard| models
+
+    seed -->|add_model| repository
+    repository -->|ModelCard| models
+    db -.->|reads at runtime| schema
 ```
