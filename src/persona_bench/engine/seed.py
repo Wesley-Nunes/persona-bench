@@ -1,30 +1,31 @@
 import sqlite3
 
+from persona_bench.engine.models import ModelCard
 from persona_bench.engine.repository import add_model
 
 # (Hugging Face model id, display name, size in billions of parameters)
-MODELS: list[tuple[str, str, float]] = [
-    ("Qwen/Qwen3-0.6B", "Qwen3 0.6B", 0.6),
-    ("openbmb/MiniCPM5-1B", "MiniCPM5 1B", 1.0),
-    ("TinyLlama/TinyLlama-1.1B-Chat-v1.0", "TinyLlama 1.1B", 1.1),
-    ("Qwen/Qwen3-1.7B", "Qwen3 1.7B", 1.7),
-    ("google/gemma-4-E2B-it", "Gemma 4 E2B", 2.3),
-    ("ibm-granite/granite-4.2-3b", "Granite 4.2 3B", 3.0),
-    ("HuggingFaceTB/SmolLM3-3B", "SmolLM3 3B", 3.0),
-    ("mistralai/Ministral-3-3B-Instruct-2512", "Ministral 3 3B", 3.0),
-    ("microsoft/Phi-4-mini-instruct", "Phi-4 Mini", 3.8),
-    ("Qwen/Qwen3-4B-Instruct-2507", "Qwen3 4B", 4.0),
-    ("Qwen/Qwen3.5-4B", "Qwen3.5 4B", 4.0),
-    ("allenai/OLMoE-1B-7B-0125-Instruct", "OLMoE 1B-7B", 7.0),
-    ("FuseAI/FuseChat-7B-VaRM", "FuseChat 7B", 7.0),
-    ("Qwen/Qwen2.5-7B-Instruct", "Qwen2.5 7B", 7.0),
-    ("allenai/Olmo-3-7B-Instruct", "OLMo 3 7B", 7.0),
+MODELS: list[ModelCard] = [
+    ModelCard(id="Qwen/Qwen3-0.6B", name="Qwen3 0.6B", size=0.6),
+    ModelCard(id="openbmb/MiniCPM5-1B", name="MiniCPM5 1B", size=1.0),
+    ModelCard(id="TinyLlama/TinyLlama-1.1B-Chat-v1.0", name="TinyLlama 1.1B", size=1.1),
+    ModelCard(id="Qwen/Qwen3-1.7B", name="Qwen3 1.7B", size=1.7),
+    ModelCard(id="google/gemma-4-E2B-it", name="Gemma 4 E2B", size=2.3),
+    ModelCard(id="ibm-granite/granite-4.2-3b", name="Granite 4.2 3B", size=3.0),
+    ModelCard(id="HuggingFaceTB/SmolLM3-3B", name="SmolLM3 3B", size=3.0),
+    ModelCard(id="mistralai/Ministral-3-3B-Instruct-2512", name="Ministral 3 3B", size=3.0),
+    ModelCard(id="microsoft/Phi-4-mini-instruct", name="Phi-4 Mini", size=3.8),
+    ModelCard(id="Qwen/Qwen3-4B-Instruct-2507", name="Qwen3 4B", size=4.0),
+    ModelCard(id="Qwen/Qwen3.5-4B", name="Qwen3.5 4B", size=4.0),
+    ModelCard(id="allenai/OLMoE-1B-7B-0125-Instruct", name="OLMoE 1B-7B", size=7.0),
+    ModelCard(id="FuseAI/FuseChat-7B-VaRM", name="FuseChat 7B", size=7.0),
+    ModelCard(id="Qwen/Qwen2.5-7B-Instruct", name="Qwen2.5 7B", size=7.0),
+    ModelCard(id="allenai/Olmo-3-7B-Instruct", name="OLMo 3 7B", size=7.0),
 ]
 
 
-def db_seed(conn: sqlite3.Connection) -> None:
+def seed_db(conn: sqlite3.Connection) -> None:
     with conn:
-        for model_id, name, size in MODELS:
-            add_model(conn, model_id, name, size)
+        for model in MODELS:
+            add_model(conn, model)
 
 

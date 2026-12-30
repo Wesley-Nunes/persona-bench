@@ -3,7 +3,7 @@ import sqlite3
 from persona_bench.engine.models import ModelCard
 
 
-def add_model(conn: sqlite3.Connection, id: str, name: str, size: float) -> None:
+def add_model(conn: sqlite3.Connection, model: ModelCard) -> None:
     """Add a model. Internal to the engine for now; used only by seeding."""
     conn.execute(
         """
@@ -11,7 +11,7 @@ def add_model(conn: sqlite3.Connection, id: str, name: str, size: float) -> None
         VALUES (?, ?, ?)
         ON CONFLICT DO NOTHING
         """,
-        (id, name, size)
+        (model.id, model.name, model.size)
     )
 
 def get_model_list(conn: sqlite3.Connection) -> list[ModelCard]:
