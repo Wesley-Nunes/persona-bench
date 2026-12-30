@@ -3,18 +3,18 @@ import sqlite3
 
 from persona_bench.engine.db import database, init_db
 from persona_bench.engine.models import ModelCard
-from persona_bench.engine.repository import get_model_list
+from persona_bench.engine.repository import select_models
 from persona_bench.engine.seed import seed_db
 
 logger = logging.getLogger(__name__)
 
-def query_models() -> list[ModelCard]:
+def get_models() -> list[ModelCard]:
     try:
         with database() as conn:
-            models: list[ModelCard] = get_model_list(conn)
+            models: list[ModelCard] = select_models(conn)
             return models
     except sqlite3.Error:
-        logger.exception("query_models | Database error")
+        logger.exception("get_models | Database error")
         raise SystemExit(1)
 
 def setup() -> None:

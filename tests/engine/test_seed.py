@@ -1,7 +1,7 @@
 import pytest
 
 from persona_bench.engine.db import database, init_db
-from persona_bench.engine.repository import get_model_list
+from persona_bench.engine.repository import select_models
 from persona_bench.engine.seed import seed_db
 
 
@@ -11,7 +11,7 @@ def test_seed_inserts_all_models(expected_models):
         init_db(conn)
         seed_db(conn)
 
-        models = get_model_list(conn)
+        models = select_models(conn)
         assert models == expected_models
 
 
@@ -23,6 +23,6 @@ def test_seed_is_idempotent(expected_models):
         seed_db(conn)
         seed_db(conn)
 
-        models = get_model_list(conn)
+        models = select_models(conn)
         assert models == expected_models
 

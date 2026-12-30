@@ -7,7 +7,7 @@ from rich.panel import Panel
 from rich.prompt import Prompt
 from rich.table import Table
 
-from persona_bench.api import query_models, setup
+from persona_bench.api import get_models, setup
 
 app = typer.Typer(help="Persona Bench: Benchmark for personality adherence.")
 console = Console()
@@ -19,7 +19,7 @@ def _initialize() -> None:
 
 @app.command("list")
 def show_model_list():
-    models = query_models()
+    models = get_models()
 
     table = Table(
             title="Available models",

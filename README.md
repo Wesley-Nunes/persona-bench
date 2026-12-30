@@ -55,15 +55,15 @@ flowchart TD
         schema[("schema.sql")]
     end
 
-    cli -->|query_models, setup| api
-    notebook -->|query_models, setup| api
+    cli -->|get_models, setup| api
+    notebook -->|get_models, setup| api
 
     api -->|database, init_db| db
     api -->|db_seed| seed
-    api -->|get_model_list| repository
+    api -->|select_models| repository
     api -->|ModelCard| models
 
-    seed -->|add_model| repository
+    seed -->|insert_model| repository
     repository -->|ModelCard| models
     db -.->|reads at runtime| schema
 ```

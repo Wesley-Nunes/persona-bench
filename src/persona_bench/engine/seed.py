@@ -1,7 +1,7 @@
 import sqlite3
 
 from persona_bench.engine.models import ModelCard
-from persona_bench.engine.repository import add_model
+from persona_bench.engine.repository import insert_model
 
 # (Hugging Face model id, display name, size in billions of parameters)
 MODELS: list[ModelCard] = [
@@ -26,6 +26,6 @@ MODELS: list[ModelCard] = [
 def seed_db(conn: sqlite3.Connection) -> None:
     with conn:
         for model in MODELS:
-            add_model(conn, model)
+            insert_model(conn, model)
 
 

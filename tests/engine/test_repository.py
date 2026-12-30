@@ -3,28 +3,28 @@ import pytest
 from persona_bench.engine.db import database, init_db
 from persona_bench.engine.models import ModelCard
 from persona_bench.engine.repository import (
-    add_model,
-    get_model_list,
+    insert_model,
+    select_models,
 )
 
 
 @pytest.mark.usefixtures("db_env")
-def test_add_model():
+def test_insert_model():
     expected_models = [
         ModelCard(id="m1", name="first", size=1.5),
     ]
     with database() as conn: 
         init_db(conn)
 
-        add_model(conn, ModelCard(id="m1", name="first", size=1.5))
-        add_model(conn, ModelCard(id="m1", name="first", size=2.0))
+        insert_model(conn, ModelCard(id="m1", name="first", size=1.5))
+        insert_model(conn, ModelCard(id="m1", name="first", size=2.0))
 
-        models = get_model_list(conn)
+        models = select_models(conn)
 
         assert models == expected_models
 
 @pytest.mark.usefixtures("db_env")
-def test_get_model_list():
+def test_select_models():
     expected_models = [
         ModelCard(id="m1", name="first", size=1.5),
         ModelCard(id="m2", name="second", size=2.0),
@@ -34,11 +34,11 @@ def test_get_model_list():
     with database() as conn: 
         init_db(conn)
 
-        add_model(conn, ModelCard(id="m1", name="first", size=1.5))
-        add_model(conn, ModelCard(id="m2", name="second", size=2.0))
-        add_model(conn, ModelCard(id="m3", name="third", size=4.0))
+        insert_model(conn, ModelCard(id="m1", name="first", size=1.5))
+        insert_model(conn, ModelCard(id="m2", name="second", size=2.0))
+        insert_model(conn, ModelCard(id="m3", name="third", size=4.0))
 
-        models = get_model_list(conn)
+        models = select_models(conn)
 
         assert models == expected_models
 

@@ -4,8 +4,8 @@ from unittest.mock import patch
 from persona_bench.adapters.cli import show_model_list
 
 
-def test_query_models_call():
-    with patch("persona_bench.adapters.cli.query_models") as mock_query:
+def test_get_models_call():
+    with patch("persona_bench.adapters.cli.get_models") as mock_query:
         show_model_list()
 
         mock_query.assert_called_once()

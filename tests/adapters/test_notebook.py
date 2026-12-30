@@ -37,8 +37,8 @@ def test_notebook_correct_environment():
     assert "This code must be executed inside a Jupyter Notebook." in str(exc.value)
 
 @patch("persona_bench.adapters.notebook.is_notebook", return_value=True)
-def test_query_models_call(mock_is_notebook):
-    with patch("persona_bench.adapters.notebook.query_models") as mock_query:
+def test_get_models_call(mock_is_notebook):
+    with patch("persona_bench.adapters.notebook.get_models") as mock_query:
         show_model_list()
 
         mock_query.assert_called_once()

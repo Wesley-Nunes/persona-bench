@@ -2,7 +2,7 @@ from functools import cache
 
 from IPython.display import Markdown, display
 
-from persona_bench.api import query_models, setup
+from persona_bench.api import get_models, setup
 
 
 @cache
@@ -23,7 +23,7 @@ def require_notebook() -> None:
         raise RuntimeError("This code must be executed inside a Jupyter Notebook.")
 
 def stringify_model_list() -> str:
-    models = query_models()
+    models = get_models()
 
     rows = [
         "| Number | Name | Size | Model ID |",
