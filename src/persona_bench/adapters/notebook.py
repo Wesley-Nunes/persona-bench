@@ -2,7 +2,7 @@ from functools import cache
 
 from IPython.display import Markdown, display
 
-from persona_bench.api import get_models, setup
+from persona_bench.api import get_models, set_model, setup
 
 
 @cache
@@ -41,6 +41,21 @@ def show_model_list() -> None:
     require_notebook()
 
     display(Markdown(stringify_model_list()))
+
+def select_model(model_number: int) -> None:
+    models = get_models()
+    if not 1 <= model_number <= len(models):
+        raise ValueError(
+            f"model number must be between 1 and {len(models)}, got {model_number}! "
+            "Consult `list` for available models."
+        )
+
+    model = models[model_number - 1]
+
+    set_model(model.id)
+
+    display(f"✔ Model Selected:{model.name}")
+
 
 _initialize()
 

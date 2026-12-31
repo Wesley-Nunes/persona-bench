@@ -1,11 +1,17 @@
+from datetime import datetime
+
 import pytest
 
 from persona_bench.engine.db import database, init_db
 from persona_bench.engine.models import ModelCard
 from persona_bench.engine.repository import (
     insert_model,
+    insert_session,
     select_models,
+    select_session,
 )
+from persona_bench.engine.seed import seed_db
+from persona_bench.engine.sessions import SessionCard
 
 
 @pytest.mark.usefixtures("db_env")
@@ -42,4 +48,51 @@ def test_select_models():
 
         assert models == expected_models
 
+@pytest.mark.usefixtures("db_env")
+def test_insert_session_one_model():
+    model_id = "Qwen/Qwen3-0.6B"
+    session_id = 1
 
+    expected_session_id = session_id
+    expected_model_id = model_id
+    with database() as conn: 
+        init_db(conn)
+        seed_db(conn)
+
+        insert_session(conn, SessionCard(model_id=model_id))
+
+        session = select_session(conn, session_id)
+
+        assert session.id == expected_session_id
+        assert session.model_id == expected_model_id
+        assert session.created_at <= datetime.now()
+
+@pytest.mark.usefixtures("db_env")
+def test_insert_session_another_model():
+    model_id = "microsoft/Phi-4-mini-instruct"
+    session_id = 1
+
+    expected_session_id = session_id
+    expected_model_id = model_id
+    with database() as conn: 
+        init_db(conn)
+        seed_db(conn)
+
+        insert_session(conn, SessionCard(model_id=model_id))
+
+        session = select_session(conn, session_id)
+
+        assert session.id == expected_session_id
+        assert session.model_id == expected_model_id
+        assert session.created_at <= datetime.now()
+
+@pytest.mark.usefixtures("db_env")
+def test_select_session_invalid_id_raises():
+    invalid_session_id = 999_999
+
+    with database() as conn:
+        init_db(conn)
+        seed_db(conn)
+
+        with pytest.raises(TypeError):
+            select_session(conn, invalid_session_id)

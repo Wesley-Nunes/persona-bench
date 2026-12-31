@@ -6,5 +6,6 @@ CREATE TABLE IF NOT EXISTS models (
 
 CREATE TABLE IF NOT EXISTS sessions (
     id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
-    model_id TEXT NOT NULL REFERENCES models(id)
+    model_id TEXT NOT NULL REFERENCES models(id),
+    created_at TEXT NOT NULL DEFAULT (datetime('now', 'localtime', 'subsec'))
 );

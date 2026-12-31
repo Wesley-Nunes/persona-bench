@@ -1,14 +1,17 @@
 import re
 from unittest.mock import patch
 
-from persona_bench.adapters.cli import show_model_list
+from persona_bench.adapters.cli import select_model, show_model_list
 
+
+def test_menu():
+    pass
 
 def test_get_models_call():
-    with patch("persona_bench.adapters.cli.get_models") as mock_query:
+    with patch("persona_bench.adapters.cli.get_models") as get_models:
         show_model_list()
 
-        mock_query.assert_called_once()
+        get_models.assert_called_once()
 
 def test_list_shows_models(run):
     expected_models = [
@@ -49,8 +52,43 @@ def test_list_shows_models(run):
     result = run("list")
     model_list = re.sub(r"\x1b\[[0-9;]*m", "", result.output)
 
+    assert result.exit_code == 0
     for model in expected_models:
         assert model in model_list
+
     for model_id in expected_model_ids:
         assert model_id in model_list
     assert "15 models" in model_list
+
+def test_set_model_call():
+    model_number = 1 
+    with patch("persona_bench.adapters.cli.set_model") as set_model:
+        select_model(model_number)
+
+        set_model.assert_called_once()
+
+def test_set_model_selected_qwen(run):
+    model_number = "1"
+    expected_model = "Qwen3 0.6B"
+
+
+    result = run("select-model", model_number)
+    model = re.sub(r"\x1b\[[0-9;]*m", "", result.output)
+
+    assert result.exit_code == 0        
+    assert expected_model in model
+
+def test_set_model_negative_range(run):
+    result = run("select-model", "-1")
+    error_message = re.sub(r"\x1b\[[0-9;]*m", "", result.output)
+
+    assert result.exit_code == 2
+    assert "No such option: -1" in error_message
+
+def test_set_model_out_of_range(run):
+    zero_result = run("select-model", "0")
+    out_result = run("select-model", "33333")
+
+    assert zero_result.exit_code == 1
+    assert out_result.exit_code == 1
+
