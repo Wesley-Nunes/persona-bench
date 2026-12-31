@@ -11,6 +11,12 @@ from persona_bench.engine.sessions import SessionCard
 
 logger = logging.getLogger(__name__)
 
+def _validate_model_id(model_id: str) -> None:
+    known_ids = {model.id for model in get_models()}
+    model_id_adapter.validate_python(
+        model_id, context={"known_ids": known_ids}
+    )
+
 @cache
 def get_models() -> list[NumberedModelCard]:
     try:
@@ -24,20 +30,23 @@ def get_models() -> list[NumberedModelCard]:
         logger.exception("get_models | Database error")
         raise SystemExit(1)
 
+# @cache
+# def get_model(model_id: str) -> BaseModel:
+#     _validate_model_id(model_id)
+#     model_card = next(model for model in get_models() if model.id == model_id)
+
+
 def set_model(model_id: str) -> None:
-    known_ids = {model.id for model in get_models()}
-    valid_id = model_id_adapter.validate_python(
-        model_id, context={"known_ids": known_ids}
-    )
+    _validate_model_id(model_id)
 
     try:
         with database() as conn:
-            insert_session(conn, SessionCard(model_id=valid_id))
+            insert_session(conn, SessionCard(model_id=model_id))
     except sqlite3.Error:
         logger.exception("set_model | Database error")
         raise SystemExit(1)
 
-    # continue
+    # model = ModelFactory.create(model_id)
 
 
 def setup() -> None:

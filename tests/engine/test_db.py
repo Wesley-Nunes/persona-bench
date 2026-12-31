@@ -44,5 +44,5 @@ def test_db_initialization():
 
         columns = [row[1] for row in conn.execute("PRAGMA table_info(models)")]
 
-        assert columns == ["id", "name", "size"]
+        assert columns == ["id", "name", "size", "type"]
 

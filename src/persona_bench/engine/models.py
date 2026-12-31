@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from typing import Annotated
+from typing import Annotated, Literal
 
 from pydantic import AfterValidator, StringConstraints, TypeAdapter, ValidationInfo
 
@@ -12,6 +12,7 @@ class ModelCard:
     id: str # Hugging Face model id
     name: str
     size: float  # Model size in billions of parameters
+    type: Literal["casual", "multimodal", "mistral3"]
 
 @dataclass(frozen=True)
 class NumberedModelCard(ModelCard):
