@@ -30,8 +30,9 @@ def stringify_model_list() -> str:
         "|---:|---|---:|---|",
     ]
 
-    for i, model in enumerate(models):
-        rows.append(f"| {i + 1} | {model.name} | {model.size:.1f}B | `{model.id}` |")
+    for model in models:
+        rows.append(f"| {model.number} | {model.name} | {model.size:.1f}B | `{model.id}` |")
+
     complete_list = "\n".join(rows)
 
     return complete_list
@@ -47,7 +48,7 @@ def select_model(model_number: int) -> None:
     if not 1 <= model_number <= len(models):
         raise ValueError(
             f"model number must be between 1 and {len(models)}, got {model_number}! "
-            "Consult `list` for available models."
+            "Consult `show_model_list` for available models."
         )
 
     model = models[model_number - 1]

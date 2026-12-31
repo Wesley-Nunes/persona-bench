@@ -34,8 +34,8 @@ def show_model_list():
     table.add_column("Size", justify="right", style="sky_blue1")
     table.add_column("Model ID", style="dodger_blue1", overflow="fold")
 
-    for i, model in enumerate(models):
-        table.add_row(f"{i + 1}", model.name, f"{model.size:.1f}B", model.id)
+    for model in models:
+        table.add_row(f"{model.number}", model.name, f"{model.size:.1f}B", model.id)
 
     console.print(table)
 
@@ -43,7 +43,7 @@ def show_model_list():
 def select_model(model_number: int) -> None:
     models = get_models()
     if not 1 <= model_number <= len(models):
-        raise ValueError(
+        raise typer.BadParameter(
             f"model number must be between 1 and {len(models)}, got {model_number}! "
             "Consult `list` for available models."
         )
@@ -54,7 +54,21 @@ def select_model(model_number: int) -> None:
 
     console.print(f"[green]✔ Model Selected:[/] {escape(model.name)}")
 
+def prompt_model_selection() -> None:
+    while True:
+        number = IntPrompt.ask(
+            "Select a model by number (Enter to go back)",
+            default=0,
+            show_default=False,
+        )
+        if number == 0:
+            return
 
+        try:
+            select_model(number)
+            return
+        except typer.BadParameter as e:
+            console.print(f"[red]✘ {escape(e.message)}[/]")
 
 def menu():
     console.print(Panel.fit("[bold deep_pink2]Persona Bench[/]\nBenchmark for personality adherence", border_style="violet"))
@@ -71,7 +85,7 @@ def menu():
                 case "list":
                     show_model_list()
                 case "select":
-                    select_model(IntPrompt.ask("Select a model by number"))
+                    prompt_model_selection()
                 case "quit":
                     break
         except typer.Exit:

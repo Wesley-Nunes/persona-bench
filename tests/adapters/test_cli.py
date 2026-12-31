@@ -1,11 +1,31 @@
 import re
 from unittest.mock import patch
 
+import pytest
+
+from persona_bench.adapters import cli
 from persona_bench.adapters.cli import select_model, show_model_list
 
 
-def test_menu():
-    pass
+@pytest.mark.parametrize(
+    "keys, expected",
+    [
+        ("quit\n", []),
+        ("\nquit\n", ["list"]),  # Enter defaults to list
+        ("list\nquit\n", ["list"]),
+        ("select\nquit\n", ["select"]),
+    ],
+)
+def test_menu_dispatch(run, monkeypatch, keys, expected):
+    calls = []
+    monkeypatch.setattr(cli, "_initialize", lambda: None)
+    monkeypatch.setattr(cli, "show_model_list", lambda: calls.append("list"))
+    monkeypatch.setattr(cli, "prompt_model_selection", lambda: calls.append("select"))
+
+    result = run(input=keys)
+
+    assert result.exit_code == 0, result.output
+    assert calls == expected
 
 def test_get_models_call():
     with patch("persona_bench.adapters.cli.get_models") as get_models:
@@ -75,7 +95,7 @@ def test_set_model_selected_qwen(run):
     result = run("select-model", model_number)
     model = re.sub(r"\x1b\[[0-9;]*m", "", result.output)
 
-    assert result.exit_code == 0        
+    assert result.exit_code == 0
     assert expected_model in model
 
 def test_set_model_negative_range(run):
@@ -89,6 +109,6 @@ def test_set_model_out_of_range(run):
     zero_result = run("select-model", "0")
     out_result = run("select-model", "33333")
 
-    assert zero_result.exit_code == 1
-    assert out_result.exit_code == 1
+    assert zero_result.exit_code == 2
+    assert out_result.exit_code == 2
 
