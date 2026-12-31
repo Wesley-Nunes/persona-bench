@@ -1,3 +1,4 @@
+import sqlite3
 from datetime import datetime
 
 import pytest
@@ -87,7 +88,18 @@ def test_insert_session_another_model():
         assert session.created_at <= datetime.now()
 
 @pytest.mark.usefixtures("db_env")
-def test_select_session_invalid_id_raises():
+def test_insert_session_invalid_model_id_raises():
+    model_id = "lorem/beta/Drop"
+
+    with database() as conn: 
+        init_db(conn)
+        seed_db(conn)
+
+        with pytest.raises(sqlite3.IntegrityError):
+            insert_session(conn, SessionCard(model_id=model_id))
+
+@pytest.mark.usefixtures("db_env")
+def test_select_session_invalid_session_id_raises():
     invalid_session_id = 999_999
 
     with database() as conn:

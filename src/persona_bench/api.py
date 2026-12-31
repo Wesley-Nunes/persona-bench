@@ -4,9 +4,10 @@ from dataclasses import asdict
 from functools import cache
 
 from persona_bench.engine.db import database, init_db
-from persona_bench.engine.models import NumberedModelCard
-from persona_bench.engine.repository import select_models
+from persona_bench.engine.models import NumberedModelCard, model_id_adapter
+from persona_bench.engine.repository import insert_session, select_models
 from persona_bench.engine.seed import seed_db
+from persona_bench.engine.sessions import SessionCard
 
 logger = logging.getLogger(__name__)
 
@@ -24,7 +25,20 @@ def get_models() -> list[NumberedModelCard]:
         raise SystemExit(1)
 
 def set_model(model_id: str) -> None:
-    pass
+    known_ids = {model.id for model in get_models()}
+    valid_id = model_id_adapter.validate_python(
+        model_id, context={"known_ids": known_ids}
+    )
+
+    try:
+        with database() as conn:
+            insert_session(conn, SessionCard(model_id=valid_id))
+    except sqlite3.Error:
+        logger.exception("set_model | Database error")
+        raise SystemExit(1)
+
+    # continue
+
 
 def setup() -> None:
     try:

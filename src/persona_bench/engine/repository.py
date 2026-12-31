@@ -29,7 +29,7 @@ def insert_session(conn: sqlite3.Connection, session: SessionCard) -> None:
         (session.model_id,)
     )
 
-def select_session(conn: sqlite3.Connection, session_id: str) -> Session:
+def select_session(conn: sqlite3.Connection, session_id: int) -> Session:
     row = conn.execute("SELECT id, model_id, created_at FROM sessions WHERE id = ?", (session_id,) ).fetchone()
     return Session(
         id=row["id"],
