@@ -3,6 +3,8 @@
 > ![Typer](https://img.shields.io/badge/Typer-fff?style=for-the-badge&logo=typer&logoColor=000 "Typer")
 > ![Rich](https://img.shields.io/badge/Rich-fff?style=for-the-badge&logo=rich&logoColor=fae742 "Rich")
 > ![Pydantic](https://img.shields.io/badge/Pydantic-fff?style=for-the-badge&logo=pydantic&logoColor=E92063 "Pydantic")
+> ![Transformers](https://img.shields.io/badge/Transformers-fff?style=for-the-badge&logo=huggingface&logoColor=ffd21e "Transformers")
+> ![PyTorch](https://img.shields.io/badge/PyTorch-fff?style=for-the-badge&logo=pytorch&logoColor=ee4c2c "PyTorch")
 
 > **Development/Testing Tools**  
 > ![poetry](https://img.shields.io/badge/poetry-fff?style=for-the-badge&logo=poetry&logoColor=60A5FA "poetry")
