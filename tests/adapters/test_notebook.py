@@ -19,7 +19,7 @@ def test_stringify_model_list():
 | 5 | Gemma 4 E2B | 2.3B | `google/gemma-4-E2B-it` |
 | 6 | SmolLM3 3B | 3.0B | `HuggingFaceTB/SmolLM3-3B` |
 | 7 | Granite 4.2 3B | 3.0B | `ibm-granite/granite-4.2-3b` |
-| 8 | Ministral 3 3B | 3.0B | `mistralai/Ministral-3-3B-Instruct-2512` |
+| 8 | Ministral 3 3B | 3.0B | `mistralai/Ministral-3-3B-Reasoning-2512` |
 | 9 | Phi-4 Mini | 3.8B | `microsoft/Phi-4-mini-instruct` |
 | 10 | Qwen3 4B | 4.0B | `Qwen/Qwen3-4B-Instruct-2507` |
 | 11 | Qwen3.5 4B | 4.0B | `Qwen/Qwen3.5-4B` |

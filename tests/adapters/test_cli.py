@@ -59,7 +59,7 @@ def test_list_shows_models(run):
         "google/gemma-4-E2B-it",
         "ibm-granite/granite-4.2-3b",
         "HuggingFaceTB/SmolLM3-3B",
-        "mistralai/Ministral-3-3B-Instruct-2512",
+        "mistralai/Ministral-3-3B-Reasoning-2512",
         "microsoft/Phi-4-mini-instruct",
         "Qwen/Qwen3-4B-Instruct-2507",
         "Qwen/Qwen3.5-4B",

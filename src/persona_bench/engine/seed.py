@@ -26,7 +26,7 @@ MODELS: list[ModelCard] = [
         id="ibm-granite/granite-4.2-3b", name="Granite 4.2 3B", size=3.0, type="causal"
     ),
     ModelCard(
-        id="mistralai/Ministral-3-3B-Instruct-2512", name="Ministral 3 3B", size=3.0, type="mistral3"
+        id="mistralai/Ministral-3-3B-Reasoning-2512", name="Ministral 3 3B", size=3.0, type="mistral3"
     ),
     ModelCard(
         id="microsoft/Phi-4-mini-instruct", name="Phi-4 Mini", size=3.8, type="causal"
