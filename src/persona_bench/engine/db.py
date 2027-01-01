@@ -36,5 +36,8 @@ def init_db(conn: sqlite3.Connection) -> None:
 
 @contextmanager
 def database() -> Iterator[sqlite3.Connection]:
-    with closing(_connect()) as conn, conn:
-        yield conn
+    try:
+        with closing(_connect()) as conn, conn:
+            yield conn
+    except sqlite3.Error as e:
+        raise sqlite3.DatabaseError(f"Database operation failed: {e}") from e
