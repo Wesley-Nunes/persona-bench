@@ -1,7 +1,7 @@
 import sqlite3
 from datetime import datetime
 
-from persona_bench.engine.models import ModelCard
+from persona_bench.engine.models.model_card import ModelCard
 from persona_bench.engine.sessions import Session, SessionCard
 
 

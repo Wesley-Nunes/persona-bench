@@ -1,7 +1,7 @@
 import pytest
 from pydantic import ValidationError
 
-from persona_bench.engine.models import model_id_adapter
+from persona_bench.engine.models.model_validator import model_id_adapter
 
 CONTEXT = {"known_ids": {"gpt2", "org/model"}}
 

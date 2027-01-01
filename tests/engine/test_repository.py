@@ -4,7 +4,7 @@ from datetime import datetime
 import pytest
 
 from persona_bench.engine.db import database, init_db
-from persona_bench.engine.models import ModelCard
+from persona_bench.engine.models.model_card import ModelCard
 from persona_bench.engine.repository import (
     insert_model,
     insert_session,
@@ -18,13 +18,13 @@ from persona_bench.engine.sessions import SessionCard
 @pytest.mark.usefixtures("db_env")
 def test_insert_model():
     expected_models = [
-        ModelCard(id="m1", name="first", size=1.5, type="casual"),
+        ModelCard(id="m1", name="first", size=1.5, type="causal"),
     ]
     with database() as conn: 
         init_db(conn)
 
-        insert_model(conn, ModelCard(id="m1", name="first", size=1.5, type="casual"))
-        insert_model(conn, ModelCard(id="m1", name="first", size=2.0, type="casual"))
+        insert_model(conn, ModelCard(id="m1", name="first", size=1.5, type="causal"))
+        insert_model(conn, ModelCard(id="m1", name="first", size=2.0, type="causal"))
 
         models = select_models(conn)
 
@@ -33,17 +33,17 @@ def test_insert_model():
 @pytest.mark.usefixtures("db_env")
 def test_select_models():
     expected_models = [
-        ModelCard(id="m1", name="first", size=1.5, type="casual"),
-        ModelCard(id="m2", name="second", size=2.0, type="casual"),
-        ModelCard(id="m3", name="third", size=4.0, type="casual"),
+        ModelCard(id="m1", name="first", size=1.5, type="causal"),
+        ModelCard(id="m2", name="second", size=2.0, type="causal"),
+        ModelCard(id="m3", name="third", size=4.0, type="causal"),
     ]
 
     with database() as conn: 
         init_db(conn)
 
-        insert_model(conn, ModelCard(id="m1", name="first", size=1.5, type="casual"))
-        insert_model(conn, ModelCard(id="m2", name="second", size=2.0, type="casual"))
-        insert_model(conn, ModelCard(id="m3", name="third", size=4.0, type="casual"))
+        insert_model(conn, ModelCard(id="m1", name="first", size=1.5, type="causal"))
+        insert_model(conn, ModelCard(id="m2", name="second", size=2.0, type="causal"))
+        insert_model(conn, ModelCard(id="m3", name="third", size=4.0, type="causal"))
 
         models = select_models(conn)
 
