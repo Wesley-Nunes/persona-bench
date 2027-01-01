@@ -1,6 +1,10 @@
 > **Technology Stack**  
 > ![Python](https://img.shields.io/badge/Python->=3.15-3776AB?style=for-the-badge&logo=python&logoColor=fff "Python")
+> ![Typer](https://img.shields.io/badge/Typer-fff?style=for-the-badge&logo=typer&logoColor=000 "Typer")
+> ![Rich](https://img.shields.io/badge/Rich-fff?style=for-the-badge&logo=rich&logoColor=fae742 "Rich")
 > ![Pydantic](https://img.shields.io/badge/Pydantic-fff?style=for-the-badge&logo=pydantic&logoColor=E92063 "Pydantic")
+> ![Transformers](https://img.shields.io/badge/Transformers-fff?style=for-the-badge&logo=huggingface&logoColor=ffd21e "Transformers")
+> ![PyTorch](https://img.shields.io/badge/PyTorch-fff?style=for-the-badge&logo=pytorch&logoColor=ee4c2c "PyTorch")
 
 > **Development/Testing Tools**  
 > ![poetry](https://img.shields.io/badge/poetry-fff?style=for-the-badge&logo=poetry&logoColor=60A5FA "poetry")
@@ -12,7 +16,12 @@
 
 A benchmark for evaluating how well a small LLM (≤ 8B parameters) adheres to a given personality description, using short messages and progressively stressing the model until its context window is full.
 
-## Why this project
+## Table of Contents
+
+- [Why This Project](#why-this-project)
+- [Design & Architecture](#design-and-architecture)
+
+## <a name="why-this-project">Why this project</a>
 
 After writing my last [article](https://the-curiosity-lab.vercel.app/en/articles/entry-1), I decided to create a reliable way to evaluate which models could handle conversations with Raven.
 
@@ -26,3 +35,24 @@ I'll test different models and personalities to determine which combination work
 
 > And, more importantly, I want to preserve my own ability to think, experiment, and make decisions.  
 > I know I could simply use a frontier model, feed it Raven's data, and call it a day. But keeping control of the process and making thoughtful decisions along the way are important to me.
+
+## <a name="design-and-architecture">Design & Architecture</a>
+
+> Adapters depend only on the public API, which depends on the engine.
+
+```mermaid
+flowchart TD
+    subgraph adapters
+        cli["cli.py"]
+        notebook["notebook.py"]
+    end
+
+    api
+
+    engine
+
+    cli --> api
+    notebook --> api
+
+    api --> engine
+```
