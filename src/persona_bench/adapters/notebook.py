@@ -7,7 +7,6 @@ from persona_bench.api import get_models, set_model, setup
 
 @cache
 def _initialize() -> None:
-    print("Initializing...")
     setup()
 
 def is_notebook() -> bool:

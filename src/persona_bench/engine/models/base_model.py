@@ -10,7 +10,7 @@ class BaseModel(ABC):
         self.kwargs =  {
             "quantization_config": BitsAndBytesConfig(load_in_8bit=True),
             "device_map": "auto",
-            "torch_dtype": torch.float16,
+            "dtype": torch.float16,
         }
 
     @abstractmethod

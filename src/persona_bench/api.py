@@ -43,6 +43,10 @@ def set_model(model_id: str) -> None:
 
 
 def setup() -> None:
+    print("Initializing...")
+
     with database() as conn:
         init_db(conn)
         seed_db(conn) 
+
+    print("Done!")

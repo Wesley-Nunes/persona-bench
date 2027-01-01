@@ -15,8 +15,6 @@ console = Console()
 
 @cache
 def _initialize() -> None:
-    print("Initializing...")
-    print()
     setup()
 
 @app.command("list")
