@@ -35,7 +35,7 @@ MODELS: list[ModelCard] = [
         id="Qwen/Qwen3-4B-Instruct-2507", name="Qwen3 4B", size=4.0, type="causal"
     ),
     ModelCard(
-        id="Qwen/Qwen3.5-4B", name="Qwen3.5 4B", size=4.0, type="causal"
+        id="Qwen/Qwen3.5-4B", name="Qwen3.5 4B", size=4.0, type="multimodal"
     ),
     ModelCard(
         id="FuseAI/FuseChat-7B-VaRM", name="FuseChat 7B", size=7.0, type="causal"

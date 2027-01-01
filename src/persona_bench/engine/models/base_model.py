@@ -17,3 +17,7 @@ class BaseModel(ABC):
     def load(self, model_id: str):
         pass
 
+    @abstractmethod
+    def generate(self, user_question: str):
+        pass
+
